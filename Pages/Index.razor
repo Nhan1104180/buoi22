@@ -1,0 +1,38 @@
+@inherits LayoutComponentBase
+@*  đổi tiêu đề cho page *@
+@page "/"
+<style>
+    h2{
+        background-color: slat;
+    }
+</style>
+<PageTitle>Trang chủ</PageTitle>
+<div class="container">
+    <h1>Change color car</h1>
+    <div class="row justify-content-center align-items-center g-2">
+        <div class="col-6">
+            <img src="products/@Mauxe-car.jpg"  style="height: 300px;">
+        </div>
+        <div class="col-6">
+            <div class="d-flex  gap-3">
+                @foreach (var mau in dsMau)
+                {
+                    <button type="button" @onclick="()=>DoiMauxe(mau)" class="btn text-white text-capitalize"  style="width: 150px; background-color: @mau">@mau color</button>
+                }
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+@code{
+    List<string> dsMau = new List<string>{"red","silver","black","steel"};
+    public string Mauxe = "black";
+
+    void DoiMauxe(string mau){
+        Mauxe = mau;
+    }
+    
+}
+
